@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Анкета Профориентации</title>
+    <style>
+        :root {
+            --bg: #030305;
+            --accent: #00e5ff;
+            --accent-glow: rgba(0, 229, 255, 0.4);
+            --glass: rgba(255, 255, 255, 0.02);
+            --border: rgba(255, 255, 255, 0.08);
+            --text-main: #ffffff;
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+
+        body {
+            font-family: 'Inter', -apple-system, sans-serif;
+            background: var(--bg);
+            color: var(--text-main);
+            display: flex;
+            justify-content: center;
+            min-height: 100vh;
+            padding: 15px;
+        }
+
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: 
+                radial-gradient(circle at 10% 10%, rgba(0, 229, 255, 0.05) 0%, transparent 50%),
+                radial-gradient(circle at 90% 90%, rgba(79, 172, 254, 0.05) 0%, transparent 50%);
+            z-index: -1;
+        }
+
+        .container {
+            background: var(--glass);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            max-width: 600px;
+            width: 100%;
+            padding: 30px 20px;
+            border-radius: 24px;
+            border: 1px solid var(--border);
+            box-shadow: 0 25px 60px rgba(0,0,0,0.5);
+            margin: auto;
+        }
+
+        h1 {
+            text-align: center;
+            font-size: clamp(1.4rem, 5vw, 2.2rem);
+            font-weight: 900;
+            margin-bottom: 30px;
+            background: linear-gradient(135deg, #fff, var(--accent));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            filter: drop-shadow(0 0 8px var(--accent-glow));
+        }
+
+        .section {
+            margin-bottom: 20px;
+            padding: 20px;
+            background: rgba(255, 255, 255, 0.01);
+            border-radius: 16px;
+            border: 1px solid var(--border);
+        }
+
+        .block-title {
+            font-size: 0.7rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 1.2px;
+            color: var(--accent);
+            margin-bottom: 15px;
+        }
+
+        label { display: block; margin-bottom: 8px; font-weight: 600; font-size: 0.9rem; }
+
+        input[type="text"] {
+            width: 100%;
+            padding: 12px;
+            background: rgba(0,0,0,0.4);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            color: #fff;
+            font-size: 16px;
+            margin-bottom: 10px;
+        }
+
+        .options-list { display: grid; gap: 10px; margin-bottom: 10px; }
+        .option-item { display: flex; align-items: center; gap: 10px; cursor: pointer; font-size: 0.95rem; }
+        .option-item input { width: 18px; height: 18px; accent-color: var(--accent); }
+
+        .range-block { margin: 15px 0; }
+        .range-header { display: flex; justify-content: space-between; margin-bottom: 5px; font-family: monospace; }
+        .range-value { color: var(--accent); font-weight: bold; }
+
+        input[type="range"] {
+            width: 100%;
+            height: 6px;
+            background: rgba(255,255,255,0.1);
+            border-radius: 10px;
+            appearance: none;
+            -webkit-appearance: none;
+        }
+
+        input[type="range"]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            width: 20px; height: 20px;
+            background: var(--accent);
+            border-radius: 50%;
+            box-shadow: 0 0 10px var(--accent);
+        }
+
+        button.submit-btn {
+            width: 100%;
+            padding: 16px;
+            background: #fff;
+            color: #000;
+            border: none;
+            border-radius: 12px;
+            font-weight: 800;
+            text-transform: uppercase;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        button.submit-btn:hover { background: var(--accent); box-shadow: 0 0 20px var(--accent-glow); }
+
+        #success-screen {
+            display: none;
+            text-align: center;
+            padding: 40px 10px;
+        }
+
+        .check-mark {
+            font-size: 50px;
+            color: var(--accent);
+            margin-bottom: 15px;
+            display: block;
+            filter: drop-shadow(0 0 10px var(--accent-glow));
+        }
+
+        .footer {
+            margin-top: 30px;
+            text-align: center;
+            font-size: 0.75rem;
+            color: rgba(255,255,255,0.2);
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div id="formContent">
+        <h1>Анкета Профориентации</h1>
+        
+        <form id="quiz-form">
+            <div class="section">
+                <div class="block-title">1. Профиль ученика</div>
+                <label>Имя</label>
+                <input type="text" placeholder="Введите ответ">
+                <label>Возраст / класс</label>
+                <input type="text" placeholder="Введите ответ">
+                <label>Интересы</label>
+                <div class="options-list">
+                    <label class="option-item"><input type="checkbox"> Работа с подростками</label>
+                    <label class="option-item"><input type="checkbox"> Методика преподавания математики</label>
+                    <label class="option-item"><input type="checkbox"> Творческие кружки</label>
+                </div>
+                <input type="text" placeholder="Другое">
+            </div>
+
+            <div class="section">
+                <div class="block-title">2. Профессиональные ценности</div>
+                <label>Что важно в профессии?</label>
+                <div class="options-list">
+                    <label class="option-item"><input type="checkbox"> Возможность помогать детям</label>
+                    <label class="option-item"><input type="checkbox"> Творческая реализация</label>
+                    <label class="option-item"><input type="checkbox"> Стабильность</label>
+                    <label class="option-item"><input type="checkbox"> Социальная значимость</label>
+                </div>
+                <input type="text" placeholder="Другое">
+            </div>
+
+            <div class="section">
+                <div class="block-title">3. Навыки (Skills Map) — 1-10</div>
+                <p style="color: var(--accent); font-size: 0.8rem; margin-bottom: 10px; font-weight: bold;">HARD SKILLS</p>
+                <div class="range-block">
+                    <div class="range-header"><span>Планирование урока</span><span class="range-value">5</span></div>
+                    <input type="range" min="1" max="10" value="5" class="skill-slider">
+                </div>
+                <div class="range-block">
+                    <div class="range-header"><span>Проведение занятий</span><span class="range-value">5</span></div>
+                    <input type="range" min="1" max="10" value="5" class="skill-slider">
+                </div>
+                <div class="range-block">
+                    <div class="range-header"><span>Работа с материалами</span><span class="range-value">5</span></div>
+                    <input type="range" min="1" max="10" value="5" class="skill-slider">
+                </div>
+
+                <p style="color: var(--accent); font-size: 0.8rem; margin: 15px 0 10px; font-weight: bold;">SOFT SKILLS</p>
+                <div class="range-block">
+                    <div class="range-header"><span>Коммуникация</span><span class="range-value">5</span></div>
+                    <input type="range" min="1" max="10" value="5" class="skill-slider">
+                </div>
+                <div class="range-block">
+                    <div class="range-header"><span>Эмпатия</span><span class="range-value">5</span></div>
+                    <input type="range" min="1" max="10" value="5" class="skill-slider">
+                </div>
+            </div>
+
+            <div class="section">
+                <div class="block-title">4. Опыт и достижения</div>
+                <label>Что уже пробовали?</label>
+                <div class="options-list">
+                    <label class="option-item"><input type="checkbox"> Проведение мини-уроков</label>
+                    <label class="option-item"><input type="checkbox"> Курсы педагогики</label>
+                    <label class="option-item"><input type="checkbox"> Волонтёрство</label>
+                </div>
+                <input type="text" placeholder="Другое">
+            </div>
+
+            <button type="button" class="submit-btn" id="sendBtn">Отправить ответы</button>
+        </form>
+    </div>
+
+    <div id="success-screen">
+        <span class="check-mark">✓</span>
+        <h2 style="margin-bottom: 10px;">Анкета пройдена!</h2>
+        <p style="opacity: 0.6; font-size: 0.9rem;">Благодарим за участие.</p>
+        <button id="resetBtn" style="margin-top: 25px; background: none; border: 1px solid var(--accent); color: var(--accent); padding: 10px 20px; border-radius: 8px; cursor: pointer;">Пройти еще раз</button>
+    </div>
+
+    <div class="footer">
+        Автор: Зеленых Павел (ПвО-24)
+    </div>
+</div>
+
+<script>
+    const sliders = document.querySelectorAll('.skill-slider');
+    sliders.forEach(slider => {
+        slider.addEventListener('input', function() {
+            const valueDisplay = this.parentElement.querySelector('.range-value');
+            valueDisplay.textContent = this.value;
+        });
+    });
+
+    const sendBtn = document.getElementById('sendBtn');
+    const resetBtn = document.getElementById('resetBtn');
+    const formView = document.getElementById('formContent');
+    const successView = document.getElementById('success-screen');
+    const mainForm = document.getElementById('quiz-form');
+
+    sendBtn.onclick = function() {
+        formView.style.display = 'none';
+        successView.style.display = 'block';
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+    };
+
+    resetBtn.onclick = function() {
+        // Очищаем все поля ввода
+        mainForm.reset();
+        
+        // Сбрасываем отображаемые цифры у ползунков обратно на 5
+        document.querySelectorAll('.range-value').forEach(span => span.textContent = '5');
+        
+        // Переключаем экраны
+        successView.style.display = 'none';
+        formView.style.display = 'block';
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+    };
+</script>
+
+</body>
+</html>
